@@ -20,6 +20,7 @@ BRANCH = "main"
 # Repository guide -> page name under _generated/.
 GUIDES = {
     "README.md": "overview",
+    "CHANGELOG.md": "changelog",
     "docs/ISAAC_WORKFLOW.md": "isaac-workflow",
     "docs/UID_GID.md": "uid-gid",
     "creator/README.md": "creator",

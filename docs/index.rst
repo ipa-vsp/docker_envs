@@ -113,3 +113,4 @@ Sim / Isaac Lab.
 
    development/index
    development/legacy
+   _generated/changelog

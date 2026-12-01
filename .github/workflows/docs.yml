@@ -8,12 +8,14 @@ on:
       - 'docs/**'
       # Guides imported into the site by docs/conf.py (GUIDES).
       - 'README.md'
+      - 'CHANGELOG.md'
       - '**/README.md'
       - '.github/workflows/docs.yml'
   pull_request:
     paths:
       - 'docs/**'
       - 'README.md'
+      - 'CHANGELOG.md'
       - '**/README.md'
       - '.github/workflows/docs.yml'
   workflow_dispatch:

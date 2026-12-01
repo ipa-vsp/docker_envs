@@ -149,6 +149,7 @@ Registry: `ghcr.io/ipa-vsp/docker_envs`
 
 | Topic | Guide |
 |---|---|
+| Changes in every tagged version | [CHANGELOG.md](CHANGELOG.md) |
 | Full documentation site (all guides, Compose examples, Zed, development) | [docs/](docs/) → `pip install -r docs/requirements.txt && make -C docs html` |
 | Isaac Sim + Lab end-to-end workflow | [docs/ISAAC_WORKFLOW.md](docs/ISAAC_WORKFLOW.md) |
 | Build flags, run flags, Isaac options, permissions, caching | [creator/README.md](creator/README.md) |
