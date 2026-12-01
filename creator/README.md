@@ -122,7 +122,7 @@ creator/scripts/run_env.sh -p -o 24.04 -v jazzy -c -I -L
 - Interactive builder → also offers an RL framework choice
 - Mutable branches + package repositories → can change between builds → pin versions
 - Ubuntu/ROS combinations → validated; menu notes = CI matrix, not proof of upstream availability
-- Publication matrix → [ros2-staged workflow](../.github/workflows/ros2-staged.yml)
+- Publication matrix → [ros2-staged workflow](../.github/workflows/ros2-staged.yml), monthly (first day, 03:00 UTC) or manual only
 
 ### Image names
 
@@ -137,7 +137,7 @@ docker_envs:24.04-jazzy-moveit
 
 - Docker tag limit → 128 characters → use `-i` for long Isaac stacks
 - Local intermediate images → kept
-- CI → pushes intermediates between jobs, removes them only after successful final publication
+- CI → pushes intermediates between jobs, removes them after all publishing jobs stop, including failed runs (except cancelled runs)
 - Registry build caches → `ghcr.io/ipa-vsp/docker_envs/buildcache` (separate)
 
 ### Replay a build
@@ -571,7 +571,7 @@ pre-commit run --all-files
 
 - Covers → CI publication boundaries, cache separation, cleanup selection, build failure propagation, launcher modes and permissions, entrypoint, Isaac cache-path sync
 - Needs Python, PyYAML, `jq`; no Docker
-- Image permission test (CI builds UID 12345 / GID 23456):
+- Local image permission test (UID 12345 / GID 23456):
 
 ```bash
 docker build -f creator/common/Dockerfile.user \

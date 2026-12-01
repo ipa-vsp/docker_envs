@@ -1,5 +1,10 @@
 # docker_envs
 
+[![Documentation](https://github.com/ipa-vsp/docker_envs/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/ipa-vsp/docker_envs/actions/workflows/docs.yml)
+[![Formatting](https://github.com/ipa-vsp/docker_envs/actions/workflows/format.yml/badge.svg?branch=main)](https://github.com/ipa-vsp/docker_envs/actions/workflows/format.yml)
+[![ROS images (monthly)](https://github.com/ipa-vsp/docker_envs/actions/workflows/ros2-staged.yml/badge.svg?branch=main)](https://github.com/ipa-vsp/docker_envs/actions/workflows/ros2-staged.yml)
+[![GHCR cleanup](https://github.com/ipa-vsp/docker_envs/actions/workflows/ghcr-cleanup.yml/badge.svg?branch=main)](https://github.com/ipa-vsp/docker_envs/actions/workflows/ghcr-cleanup.yml)
+
 Docker development environments for ROS 2, PyTorch, MuJoCo and NVIDIA Isaac Sim / Isaac Lab.
 
 - Staged builder → pick only the layers you need
@@ -61,7 +66,7 @@ creator/scripts/run_env.sh -b -o 24.04 -v jazzy \
 |---|---|
 | Interactive stage selection | `creator/scripts/create_env.sh` |
 | Windows interactive stage selection | `creator\scripts\create_env.bat` or `./creator/scripts/create_env.ps1` ([Windows guide](creator/README.md#windows-image-builder)) |
-| Graphical stage selection | AppImage from a release, or `pip install ./gui && docker-envs-gui` |
+| Graphical stage selection | `pip install ./gui && docker-envs-gui`, or a locally built AppImage ([GUI guide](gui/README.md#building-the-appimage)) |
 | Preview a build (no build) | replace `-b` with `-p` |
 | All flags | `creator/scripts/run_env.sh -h` |
 
@@ -107,18 +112,22 @@ Registry: `ghcr.io/ipa-vsp/docker_envs`
 |---|---|
 | ROS 2 | `26.04-rolling`, `26.04-lyrical`, `24.04-jazzy`, `22.04-humble` |
 | ROS 2 + MoveIt | `26.04-lyrical-moveit`, `24.04-jazzy-moveit`, `22.04-humble-moveit` |
-| PyTorch | `cuda12.8-torch2.8` (last published image; no longer rebuilt by CI) |
+| PyTorch (legacy) | `cuda12.6-torch2.6` (existing tag; no longer rebuilt by CI) |
 
-- Publication status → check workflow results
-- Existing registry images → keep previous behavior until rebuilt
+- ROS 2 / MoveIt tags → multi-architecture images for `linux/amd64` and `linux/arm64`
+- ROS publication → first day of each month at 03:00 UTC, or manually; pushes, pull requests and Git tags do not start image builds
+- Tags use the existing `<ubuntu>-<ros>[-moveit]` scheme and are updated in place; Git release tags do not create Docker version tags
+- [Browse registry images](https://github.com/ipa-vsp/docker_envs/pkgs/container/docker_envs); publication status → check workflow results
+- Older ROS aliases and auxiliary tags may still exist in GHCR but are not maintained; use the OS/ROS tags above
 - PyTorch → local builds only (`creator/scripts/build_pytorch_env.sh`, CUDA development base)
 - Only final images are kept: stage packages (`docker_envs/base`, `/ros`, `/moveit`) are deleted after each publish run
 - CUDA, Isaac Sim/Lab, Nav2, other MuJoCo combinations → local builds only
 - Workflows:
-  - [ROS publication](.github/workflows/ros2-staged.yml)
-  - [Build regression checks](.github/workflows/build-validation.yml)
+  - [ROS publication](.github/workflows/ros2-staged.yml) → monthly or manual
+  - [Formatting](.github/workflows/format.yml) → pushes to `main`, pull requests, or manual
   - [GHCR cleanup](.github/workflows/ghcr-cleanup.yml) → weekly; removes untagged versions no tag references (manual runs default to a dry run)
   - [Documentation build + Pages deploy](.github/workflows/docs.yml)
+- Regression tests and AppImage packaging → local commands only; no dedicated CI or automatic AppImage release uploads
 
 ## Repository layout
 

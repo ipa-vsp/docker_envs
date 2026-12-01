@@ -39,7 +39,7 @@ services:
       context: .
 
   jammy_humble_erf_test:
-        image: ghcr.io/ipa-vsp/docker_envs:humble
+        image: ghcr.io/ipa-vsp/docker_envs:22.04-humble
         user: admin:1000
         stdin_open: true
         privileged: true

@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # Build the docker_envs Image Builder AppImage.
 #
-# This is exactly what .github/workflows/gui-appimage.yml runs, so a failure in
-# CI can be reproduced locally with one command. Artefacts land in gui/dist/.
+# Run locally; artefacts land in gui/dist/.
 #
 # An AppImage inherits the glibc of the machine that builds it, so build on the
-# oldest distribution you intend to support (CI uses ubuntu-22.04).
+# oldest distribution you intend to support (Ubuntu 22.04 is recommended).
 
 set -euo pipefail
 

@@ -2,13 +2,13 @@ version: "3.9"
 
 services:
   rl-windows:
-    image: ghcr.io/ipa-vsp/docker_envs:rl
+    image: docker_envs:rl
     build:
       context: .
       dockerfile: Dockerfile
       args:
         ROS_DISTRO: jazzy
-        BASE_IMAGE: "ghcr.io/ipa-vsp/docker_envs:jazzy"
+        BASE_IMAGE: "ghcr.io/ipa-vsp/docker_envs:24.04-jazzy"
     # container_name: isaac-sim
     runtime: nvidia
     deploy:

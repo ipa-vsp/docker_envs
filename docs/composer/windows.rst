@@ -27,7 +27,7 @@ Services
    * - Service
      - Purpose
    * - ``coverless-machine``
-     - Published ``ghcr.io/ipa-vsp/docker_envs:jazzy`` image.
+     - Published ``ghcr.io/ipa-vsp/docker_envs:24.04-jazzy`` image.
    * - ``wbcc-windows``
      - CUDA + Jazzy + MuJoCo + Isaac Lab image with ``../../../rox_fr3_demo``
        mounted at ``~/colcon_ws/src``.

@@ -21,9 +21,10 @@ pip install ./gui        # or: pip install -e ./gui
 docker-envs-gui          # or: python -m docker_envs_gui
 ```
 
-Or download the AppImage from a release, make it executable and run it. The
-AppImage carries its own copy of `creator/`, so it builds images on a machine
-with no checkout at all.
+Or [build an AppImage locally](#building-the-appimage), make it executable and
+run it. The AppImage carries its own copy of `creator/`, so it builds images
+on a machine with no checkout at all. Older releases may have AppImage assets;
+new Git tags do not build or upload them automatically.
 
 Useful arguments:
 
@@ -185,11 +186,10 @@ pip install ./gui pyinstaller
 gui/packaging/build-appimage.sh          # writes gui/dist/
 ```
 
-This is the same script `.github/workflows/gui-appimage.yml` runs, so a CI
-failure reproduces locally. The workflow builds on `ubuntu-22.04` on purpose: an
-AppImage inherits the glibc of the machine that built it, so building on a newer
-runner would produce one that refuses to start on older systems. Tagged pushes
-(`v*`) attach the AppImage and its checksum to the GitHub release.
+AppImage packaging is local-only. Build on Ubuntu 22.04 to support that release:
+an AppImage inherits the glibc of the machine that built it, so building on a
+newer system can produce one that refuses to start on older systems.
+The script writes the AppImage and its checksum; upload them manually if needed.
 
 The final step runs the packaged application with `--check` and `--check-gui`
 from `/`, verifying the bundled `creator/` tree and window startup. Online

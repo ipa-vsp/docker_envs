@@ -31,7 +31,7 @@ services:
 
 
   ur5e_driver:
-    image: ghcr.io/ipa-vsp/docker_envs:jazzy
+    image: ghcr.io/ipa-vsp/docker_envs:24.04-jazzy
     stdin_open: true
     privileged: true
     tty: true

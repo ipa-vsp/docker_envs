@@ -39,7 +39,7 @@ both Isaac Lab install paths, the cuRobo layer and the GUI.
    * - ``test_gui_smoke.py``
      - Headless form checks. Skipped when PySide6 is not installed.
    * - ``test_image_permissions.py``
-     - Optional Docker smoke checks against a built image (used in CI).
+     - Optional local Docker smoke checks against a built image.
 
 Run one module with ``-p``, for example
 ``python3 -m unittest discover -s tests -p test_runtime.py -v``.
@@ -66,23 +66,23 @@ Continuous integration
 
    * - Workflow
      - What it does
-   * - ``build-validation.yml``
-     - Unit tests on Linux and Windows, shell syntax checks, build-plan
-       previews and permission smoke checks on a freshly built image.
    * - ``ros2-staged.yml``
      - Builds and publishes the ROS 2 and ROS 2 + MoveIt images to
-       ``ghcr.io/ipa-vsp/docker_envs``.
-   * - ``gui-appimage.yml``
-     - GUI tests and the AppImage release build (on ``v*`` tags).
+       ``ghcr.io/ipa-vsp/docker_envs`` on the first day of each month at
+       03:00 UTC, or manually. No push, pull-request or Git-tag builds.
    * - ``docs.yml``
      - Builds this site with warnings as errors and, on ``main``, deploys it to
        GitHub Pages. See *Publishing* below.
    * - ``format.yml``
      - Runs the pre-commit hooks.
-   * - ``docker.yml``
-     - Builds the ``builder/`` CI image.
    * - ``ghcr-cleanup.yml``
-     - Manual cleanup of old registry versions.
+     - Removes unreferenced untagged registry versions weekly (Sunday at
+       01:30 UTC), or manually with dry-run enabled by default.
+
+These are the only CI workflows. Run regression tests, image permission checks
+and AppImage packaging locally; Git tags no longer upload AppImage assets.
+Published ROS image tags retain the ``<ubuntu>-<ros>[-moveit]`` scheme and
+are updated in place for ``linux/amd64`` and ``linux/arm64``.
 
 Documentation
 -------------

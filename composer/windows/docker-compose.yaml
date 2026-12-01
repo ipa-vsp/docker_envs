@@ -2,7 +2,7 @@ version: "3.9"
 
 services:
   coverless-machine:
-    image: ghcr.io/ipa-vsp/docker_envs:jazzy
+    image: ghcr.io/ipa-vsp/docker_envs:24.04-jazzy
     # container_name: isaac-sim
     runtime: nvidia
     deploy:
@@ -29,7 +29,7 @@ services:
     command: tail -f /dev/null # bash -c "top"
 
   finance-manager:
-    image: ghcr.io/ipa-vsp/docker_envs:jazzy
+    image: ghcr.io/ipa-vsp/docker_envs:24.04-jazzy
     # container_name: isaac-sim
     runtime: nvidia
     deploy:

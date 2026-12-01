@@ -18,30 +18,25 @@ def workflow(name):
 
 
 class WorkflowTests(unittest.TestCase):
-    def test_prs_have_no_publication_credentials_or_cleanup(self):
-        for name in ("ros2-staged.yml",):
-            with self.subTest(workflow=name):
-                config = workflow(name)
-                self.assertIn("pull_request", config["on"])
-                pr = config["jobs"]["validate-pr"]
-                self.assertEqual(pr["permissions"], {"contents": "read"})
-                self.assertIn("github.event_name == 'pull_request'", pr["if"])
-                for step in pr["steps"]:
-                    self.assertNotIn("login-action", step.get("uses", ""))
-                    self.assertNotIn("cache-to", step.get("with", {}))
-                    self.assertNotEqual(step.get("with", {}).get("push"), "true")
-                for job_name, job in config["jobs"].items():
-                    if job_name != "validate-pr":
-                        self.assertIn("github.event_name != 'pull_request'", job["if"])
-                cleanup = config["jobs"]["cleanup-intermediates"]
-                # Stage packages must go even when a later job failed, but not
-                # while a cancelled run may still be using them.
-                self.assertIn("!cancelled()", cleanup["if"])
-                self.assertNotIn("always()", cleanup["if"])
+    def test_only_requested_workflows_remain(self):
+        workflows = ROOT / ".github/workflows"
+        self.assertEqual(
+            {path.name for path in workflows.rglob("*") if path.suffix in (".yml", ".yaml")},
+            {"docs.yml", "format.yml", "ros2-staged.yml", "ghcr-cleanup.yml"},
+        )
+
+    def test_ros_publication_runs_monthly_or_manually(self):
+        config = workflow("ros2-staged.yml")
+        self.assertEqual(set(config["on"]), {"schedule", "workflow_dispatch"})
+        self.assertEqual(config["on"]["schedule"], [{"cron": "0 3 1 * *"}])
+        self.assertNotIn("validate-pr", config["jobs"])
+        cleanup = config["jobs"]["cleanup-intermediates"]
+        self.assertIn("!cancelled()", cleanup["if"])
+        self.assertNotIn("always()", cleanup["if"])
 
     def test_publication_caches_are_distinct_and_outside_cleanup(self):
         refs = set()
-        for name in ("ros2-staged.yml", "docker.yml"):
+        for name in ("ros2-staged.yml",):
             config = workflow(name)
             self.assertEqual(config["concurrency"]["cancel-in-progress"], "false")
             for job in config["jobs"].values():
@@ -61,26 +56,25 @@ class WorkflowTests(unittest.TestCase):
                     self.assertNotIn(
                         "/buildcache:", settings.get("tags", "") + settings.get("outputs", "")
                     )
-        # Five ROS stages plus the builder image.
-        self.assertEqual(len(refs), 6)
+        self.assertEqual(len(refs), 5)
         # The registry cleanup may only remove untagged versions, never tags.
         steps = workflow("ghcr-cleanup.yml")["jobs"]["cleanup"]["steps"]
         action = next(s for s in steps if "ghcr-cleanup-action" in s.get("uses", ""))
         self.assertEqual(action["with"]["delete-untagged"], "true")
         self.assertNotIn("delete-tags", action["with"])
 
-    def test_ros_pr_matrix_matches_published_final_images(self):
+    def test_ros_manifest_matrix_matches_published_final_images(self):
         jobs = workflow("ros2-staged.yml")["jobs"]
         expected = set()
-        for name, usage in (
-            ("finalize-base-ros-user", "skip"),
-            ("finalize-base-ros-moveit-user", "manipulation"),
+        for name, prefix in (
+            ("finalize-base-ros-user", "ros"),
+            ("finalize-base-ros-moveit-user", "moveit"),
         ):
             for row in jobs[name]["strategy"]["matrix"]["target"]:
-                expected.add((row["os"], row["ros"], usage))
+                expected.add((row["os"], row["ros"], prefix))
         actual = {
-            (row["os"], row["ros"], row["usage"])
-            for row in jobs["validate-pr"]["strategy"]["matrix"]["target"]
+            (row["os"], row["ros"], row["prefix"])
+            for row in jobs["publish-manifests"]["strategy"]["matrix"]["include"]
         }
         self.assertEqual(actual, expected)
 

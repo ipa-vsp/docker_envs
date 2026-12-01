@@ -21,8 +21,8 @@ These directories are kept for reference. New work goes through
      - Older Docker Hub recipes: PyTorch 1.10, PyTorch 2.0.1 and a ROS 2 CI
        build image.
    * - ``builder/``
-     - Minimal ``FROM scratch`` image carrying ``workspace.bash``, built by
-       ``docker.yml``.
+     - Minimal ``FROM scratch`` image carrying ``workspace.bash``; no longer
+       built by CI.
    * - ``snapcraftor/``
      - Snapcraft experiment packaging ROS 2 Rolling as a snap.
    * - ``format.sh``
